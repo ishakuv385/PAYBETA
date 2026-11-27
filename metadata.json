@@ -1,0 +1,6 @@
+{
+  "name": "PayBeta — Payment Orchestration Dashboard Concept",
+  "description": "Monitor transactions, understand payment performance, and explore payment integrations across multiple providers from one unified workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
