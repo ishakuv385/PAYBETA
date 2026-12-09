@@ -23,9 +23,9 @@ export const Card: React.FC<CardProps> = ({
 
   return (
     <div
-      className={`relative bg-white rounded-2xl border border-[#E6ECEF] shadow-[0_1px_2px_rgba(16,24,40,0.03),0_4px_12px_rgba(16,24,40,0.02)] transition-all duration-150 ${
+      className={`relative bg-white rounded-[24px] border border-black/[0.045] shadow-[0_2px_10px_rgba(15,20,25,0.03)] transition-all duration-150 ${
         hoverable
-          ? 'hover:border-[#C5D8DD] hover:shadow-[0_4px_18px_rgba(14,83,91,0.06)] cursor-pointer'
+          ? 'hover:border-black/[0.09] hover:shadow-[0_8px_24px_rgba(15,20,25,0.06)] cursor-pointer'
           : ''
       } ${paddingClasses[padding]} ${className}`}
       {...props}

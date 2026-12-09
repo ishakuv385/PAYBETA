@@ -1,18 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight,
-  ShieldCheck,
-  ShieldAlert,
   Globe,
-  Send,
-  Layers,
-  CheckCircle2,
-  Clock,
-  RefreshCw,
+  ShieldCheck,
 } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Card, CardHeader } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
 import { PspBadge } from '../components/ui/PspBadge';
 import { useOrchestrator } from '../context/OrchestratorContext';
 import { useToast } from '../components/ui/Toast';
@@ -22,14 +15,8 @@ export const OrchestrationPage: React.FC = () => {
   const {
     activeStrategy,
     setActiveStrategy,
-    isFailoverActive,
-    triggerFailoverSimulation,
-    resetFailover,
   } = useOrchestrator();
   const { showToast } = useToast();
-
-  // Simulated Payout Reservation State (Section 3C of PayBeta Spec)
-  const [payoutStep, setPayoutStep] = useState<'idle' | 'reserved' | 'settled'>('idle');
 
   const strategies = [
     {
@@ -56,7 +43,7 @@ export const OrchestrationPage: React.FC = () => {
     { step: '1. GBP Collection', ref: 'COL-GBP-901', actor: 'PSP C (UK Card Acquirer)', amount: '£100.00', status: 'SUCCEEDED' },
     { step: '2. GBP Clearing', ref: 'CLR-GBP-901', actor: 'PSP C UK Settlement', amount: '£98.20 net', status: 'SETTLED' },
     { step: '3. FX Quote Lock', ref: 'FX-Q-8821', actor: 'Licensed FX Partner', amount: '£1 = ₦2,045.00', status: 'LOCKED' },
-    { step: '4. NGN Funding', ref: 'FND-NGN-901', actor: 'PayBeta NGN Treasury', amount: '₦200,819.00', status: 'FUNDED' },
+    { step: '4. NGN Funding', ref: 'FND-NGN-901', actor: 'Enipay NGN Treasury', amount: '₦200,819.00', status: 'FUNDED' },
     { step: '5. NGN Merchant Payout', ref: 'PAY-NGN-901', actor: 'PSP B (NIP Payout Rail)', amount: '₦200,819.00', status: 'VERIFYING' },
   ];
 
@@ -65,24 +52,6 @@ export const OrchestrationPage: React.FC = () => {
       <PageHeader
         title="Orchestration Architecture"
         subtitle="Collection, smart routing, safe failover, payout balance reservation, and cross-border FX pipelines"
-        actions={
-          <Button
-            variant={isFailoverActive ? 'secondary' : 'outline'}
-            size="sm"
-            icon={isFailoverActive ? <RefreshCw className="w-3.5 h-3.5" /> : <ShieldAlert className="w-3.5 h-3.5" />}
-            onClick={() => {
-              if (isFailoverActive) {
-                resetFailover();
-                showToast('Primary Rail Restored', 'PSP A returned to active primary rotation.', 'info');
-              } else {
-                triggerFailoverSimulation();
-                showToast('Simulated PSP A Outage', 'Confirmed 502 errors now failing over safely to PSP B.', 'warning');
-              }
-            }}
-          >
-            {isFailoverActive ? 'Restore PSP A Health' : 'Simulate PSP A Outage'}
-          </Button>
-        }
       />
 
       {/* Strategy Selector */}
@@ -153,12 +122,17 @@ export const OrchestrationPage: React.FC = () => {
           </div>
         </Card>
 
-        {/* Payout Engine Simulator (Section 3C: Reserve ₦70,000 from ₦100,000 before transfer) */}
+        {/* Payout Engine & Balance Reservation */}
         <Card padding="md" className="flex flex-col justify-between">
           <div>
             <CardHeader
               title="Payout Engine & Balance Reservation"
               subtitle="Reserves merchant funds asynchronously and verifies final bank state before release"
+              badge={
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#067647]">
+                  <ShieldCheck className="w-3 h-3" /> Active Guardrail
+                </span>
+              }
             />
 
             <div className="p-4 rounded-xl bg-[#F8FAFB] border border-[#E6ECEF] space-y-3 text-xs">
@@ -166,75 +140,32 @@ export const OrchestrationPage: React.FC = () => {
                 <div className="p-2.5 rounded-lg bg-white border border-[#E6ECEF]">
                   <span className="text-[10px] text-[#64748B] block">Available NGN</span>
                   <span className="font-mono font-bold text-sm text-[#111927]">
-                    {payoutStep === 'idle' ? '₦100,000' : '₦30,000'}
+                    ₦48,850,450
                   </span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-white border border-[#E6ECEF]">
                   <span className="text-[10px] text-[#64748B] block">Reserved Hold</span>
                   <span className="font-mono font-bold text-sm text-amber-600">
-                    {payoutStep === 'reserved' ? '₦70,000' : '₦0'}
+                    ₦70,000
                   </span>
                 </div>
                 <div className="p-2.5 rounded-lg bg-white border border-[#E6ECEF]">
-                  <span className="text-[10px] text-[#64748B] block">Disbursed NIP</span>
+                  <span className="text-[10px] text-[#64748B] block">Disbursed NIP (24h)</span>
                   <span className="font-mono font-bold text-sm text-[#109E6C]">
-                    {payoutStep === 'settled' ? '₦70,000' : '₦0'}
+                    ₦12,450,000
                   </span>
                 </div>
               </div>
 
-              <div className="text-[11px] text-[#52606D] leading-relaxed bg-white p-3 rounded-lg border border-[#EEF3F5]">
-                {payoutStep === 'idle' && (
-                  <span>
-                    <strong>Ready:</strong> Merchant requests ₦70,000 withdrawal to Nigerian bank account. Engine checks KYC limits first.
-                  </span>
-                )}
-                {payoutStep === 'reserved' && (
-                  <span>
-                    <strong>Step 3–6 (Reserved & Tracking):</strong> ₦70,000 locked in <code>Merchant payout reserve</code>. Submitted to PSP B NIP transfer switch; awaiting asynchronous final confirmation (never assumes failed transfer returned automatically).
-                  </span>
-                )}
-                {payoutStep === 'settled' && (
-                  <span>
-                    <strong>Step 7–8 (Confirmed):</strong> Provider verified NIP delivery! Reserved ₦70,000 finalized in double-entry ledger.
-                  </span>
-                )}
+              <div className="text-[11px] text-[#52606D] leading-relaxed bg-white p-3 rounded-lg border border-[#EEF3F5] space-y-1.5">
+                <p>
+                  <strong>1. Pre-flight Reserve:</strong> Funds are atomically moved from <code>Merchant payable</code> to <code>Merchant payout reserve</code> after KYC &amp; velocity checks.
+                </p>
+                <p>
+                  <strong>2. Asynchronous Verification:</strong> Submitted to the active NIP payout rail; reserved balances are only released or reversed after provider finality is confirmed via webhook or <code>verifyPayout()</code>.
+                </p>
               </div>
             </div>
-          </div>
-
-          <div className="flex items-center justify-end gap-2 mt-4">
-            {payoutStep === 'idle' && (
-              <Button
-                variant="primary"
-                size="sm"
-                icon={<Send className="w-3.5 h-3.5" />}
-                onClick={() => {
-                  setPayoutStep('reserved');
-                  showToast('₦70,000 Balance Reserved', 'Transfer submitted to PSP B NIP Payout Rail.', 'info');
-                }}
-              >
-                Simulate ₦70,000 Withdrawal
-              </Button>
-            )}
-            {payoutStep === 'reserved' && (
-              <Button
-                variant="primary"
-                size="sm"
-                icon={<CheckCircle2 className="w-3.5 h-3.5" />}
-                onClick={() => {
-                  setPayoutStep('settled');
-                  showToast('Payout Verified & Finalized', 'NIP confirmation matched; reserved funds settled.', 'success');
-                }}
-              >
-                Verify Provider Final State
-              </Button>
-            )}
-            {payoutStep === 'settled' && (
-              <Button variant="outline" size="sm" onClick={() => setPayoutStep('idle')}>
-                Reset Payout Simulation
-              </Button>
-            )}
           </div>
         </Card>
       </div>

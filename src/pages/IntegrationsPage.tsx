@@ -21,7 +21,7 @@ export const IntegrationsPage: React.FC = () => {
   const [copiedCode, setCopiedCode] = useState(false);
 
   const codeSnippets = {
-    adapter: `// Standardized PayBeta Provider Adapter Contract (Section 6)
+    adapter: `// Standardized Enipay Provider Adapter Contract (Section 6)
 export interface PaymentProvider {
   initializePayment(input: PaymentInput): Promise<PaymentResult>;
 
@@ -33,43 +33,43 @@ export interface PaymentProvider {
 
   verifyPayout(reference: string): Promise<PayoutResult>;
 }`,
-    curl: `curl -X POST https://api.paybeta.sandbox/v1/payment-intents \\
-  -H "Authorization: Bearer pb_test_sandbox_key" \\
-  -H "Idempotency-Key: PB-PAYMENT-00001" \\
+    curl: `curl -X POST https://api.enipay.com/v1/payment-intents \\
+  -H "Authorization: Bearer ep_live_••••••••••••••••" \\
+  -H "Idempotency-Key: EP-PAYMENT-00001" \\
   -H "Content-Type: application/json" \\
   -d '{
     "merchant_id": "merchant_001",
     "amount": 5000000,
     "currency": "NGN",
-    "reference": "PB-2026-00001",
+    "reference": "EP-2026-00001",
     "payment_method": "card",
     "capture_method": "automatic"
   }'`,
-    node: `import { PayBeta } from '@paybeta/orchestrator-sdk';
+    node: `import { Enipay } from '@enipay/orchestrator-sdk';
 
-const paybeta = new PayBeta({ apiKey: 'pb_test_sandbox_key' });
+const enipay = new Enipay({ apiKey: process.env.ENIPAY_LIVE_KEY! });
 
 // Integer minor units (5,000,000 kobo = ₦50,000.00) + mandatory idempotency key
-const session = await paybeta.paymentIntents.create({
+const session = await enipay.paymentIntents.create({
   amountMinor: 5000000,
   currency: 'NGN',
-  reference: 'PB-2026-00001',
-  idempotencyKey: 'PB-PAYMENT-00001',
+  reference: 'EP-2026-00001',
+  idempotencyKey: 'EP-PAYMENT-00001',
   routingPolicy: 'auto_highest_success',
 });`,
   };
 
   const responseJson = `{
-  "id": "pi_pb_01928374a",
-  "reference": "PB-2026-00001",
-  "idempotency_key": "PB-PAYMENT-00001",
+  "id": "pi_ep_01928374a",
+  "reference": "EP-2026-00001",
+  "idempotency_key": "EP-PAYMENT-00001",
   "lifecycle_state": "CREATED",
   "capture_state": "NOT_CAPTURED",
   "settlement_state": "UNSETTLED",
   "amount_minor": 5000000,
   "currency": "NGN",
   "routed_psp": "PSP A",
-  "checkout_url": "https://checkout.paybeta.sandbox/s/PB-2026-00001"
+  "checkout_url": "https://checkout.enipay.com/s/EP-2026-00001"
 }`;
 
   const handleCopyCode = async () => {
@@ -175,16 +175,21 @@ const session = await paybeta.paymentIntents.create({
       </Card>
 
       <Card padding="md">
-        <div className="flex items-center gap-3 text-xs">
-          <div className="w-9 h-9 rounded-xl bg-[#F1F5F7] flex items-center justify-center text-[#52606D] shrink-0">
-            <KeyRound className="w-4 h-4" />
+        <div className="flex items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#E7F2F4] flex items-center justify-center text-[#0E535B] shrink-0">
+              <KeyRound className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-bold text-[#111927]">Live API Keys &amp; Webhook Signing</h4>
+              <p className="text-[#64748B] mt-0.5">
+                All live requests require TLS 1.3, Bearer API key authentication, and HMAC-SHA512 webhook signature verification.
+              </p>
+            </div>
           </div>
-          <div>
-            <h4 className="font-bold text-[#111927]">Sandbox Environment Keys</h4>
-            <p className="text-[#64748B] mt-0.5">
-              Live PCI-DSS tokenized keys and HMAC webhook secrets are disabled in this simulated orchestration prototype.
-            </p>
-          </div>
+          <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-[#ECFDF5] text-[#067647] border border-[#ABEFC6] shrink-0">
+            ep_live_••••9a4f
+          </span>
         </div>
       </Card>
     </div>

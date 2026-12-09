@@ -113,7 +113,7 @@ export const TransactionDetails: React.FC<TransactionDetailsProps> = ({
                     Safety Hold: Unknown Timeout Outcome (Retry Blocked)
                   </p>
                   <p className="text-[#B54708] mt-0.5 leading-relaxed">
-                    {transaction.provider} timed out after charge dispatch. PayBeta blocked automatic retry to PSP B to prevent double-charging the customer.
+                    {transaction.provider} timed out after charge dispatch. Enipay blocked automatic retry to PSP B to prevent double-charging the customer.
                   </p>
                 </div>
               </div>
@@ -214,7 +214,7 @@ export const TransactionDetails: React.FC<TransactionDetailsProps> = ({
               </span>
             </div>
             <div className="flex justify-between font-mono text-[11px] mt-0.5">
-              <span className="text-[#64748B]">PayBeta Fee:</span>
+              <span className="text-[#64748B]">Enipay Fee:</span>
               <span className="font-medium text-[#111927]">
                 {formatMinorUnits(transaction.feeMinor, transaction.currency)}
               </span>

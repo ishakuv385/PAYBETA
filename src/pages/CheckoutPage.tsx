@@ -6,8 +6,8 @@ export const CheckoutPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Unified Checkout Simulator"
-        subtitle="Test customer card, NIP virtual account, and USSD flows — dispatches live intents into the orchestrator & ledger"
+        title="Hosted Checkout & Payment Links"
+        subtitle="Preview your customer checkout experience across card, NIP bank transfer, and USSD, and copy shareable payment links"
       />
       <CheckoutPreview />
     </div>

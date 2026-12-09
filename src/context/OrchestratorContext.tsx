@@ -155,7 +155,7 @@ export const OrchestratorProvider: React.FC<{ children: React.ReactNode }> = ({ 
           lines: [
             { account: 'Provider clearing receivable', debitMinor: amtMinor, creditMinor: 0 },
             { account: 'Merchant payable', debitMinor: 0, creditMinor: netMinor },
-            { account: 'PayBeta fee revenue', debitMinor: 0, creditMinor: feeMinor },
+            { account: 'Enipay fee revenue', debitMinor: 0, creditMinor: feeMinor },
           ],
         },
         ...prev,
@@ -232,8 +232,8 @@ export const OrchestratorProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const amountMinor = randomAmount * 100;
       const feeMinor = Math.round(amountMinor * 0.015);
       const netPayableMinor = amountMinor - feeMinor;
-      const reference = `PB-2026-0${seq}`;
-      const idempotencyKey = `PB-PAYMENT-0${seq}`;
+      const reference = `EP-2026-0${seq}`;
+      const idempotencyKey = `EP-PAYMENT-0${seq}`;
 
       const newTxn: Transaction = {
         id: `txn_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -325,7 +325,7 @@ export const OrchestratorProvider: React.FC<{ children: React.ReactNode }> = ({ 
             lines: [
               { account: 'Provider clearing receivable', debitMinor: amountMinor, creditMinor: 0 },
               { account: 'Merchant payable', debitMinor: 0, creditMinor: netPayableMinor },
-              { account: 'PayBeta fee revenue', debitMinor: 0, creditMinor: feeMinor },
+              { account: 'Enipay fee revenue', debitMinor: 0, creditMinor: feeMinor },
             ],
           },
           ...prev,

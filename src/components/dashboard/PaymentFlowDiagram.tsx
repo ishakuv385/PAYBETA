@@ -434,7 +434,7 @@ export const PaymentFlowDiagram: React.FC<PaymentFlowDiagramProps> = ({
         </div>
       )}
 
-      {/* Legend Bar at Bottom (Reference Image Match + PayBeta Safety Telemetry) */}
+      {/* Legend Bar at Bottom (Reference Image Match + Enipay Safety Telemetry) */}
       <div className="pt-3 mt-1 border-t border-[#F0F4F6] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">

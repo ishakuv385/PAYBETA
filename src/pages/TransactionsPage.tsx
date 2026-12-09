@@ -1,17 +1,14 @@
 import React, { useState, useMemo } from 'react';
-import { CheckCircle2, Lock, AlertTriangle, XCircle, Plus } from 'lucide-react';
+import { CheckCircle2, Lock, AlertTriangle, XCircle } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
 import { TransactionFilters } from '../components/transactions/TransactionFilters';
 import { TransactionTable } from '../components/transactions/TransactionTable';
 import { useOrchestrator } from '../context/OrchestratorContext';
-import { useToast } from '../components/ui/Toast';
 import { formatNumber } from '../lib/currency';
 
 export const TransactionsPage: React.FC = () => {
-  const { transactions, addSimulatedTransaction } = useOrchestrator();
-  const { showToast } = useToast();
+  const { transactions } = useOrchestrator();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -74,40 +71,6 @@ export const TransactionsPage: React.FC = () => {
       <PageHeader
         title="Payments & Lifecycle"
         subtitle="Authorization, capture, and settlement tracked as distinct financial events"
-        actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                const tx = addSimulatedTransaction({
-                  amount: 100000,
-                  routingOutcome: 'UNKNOWN_TIMEOUT',
-                  provider: 'PSP A',
-                  pspCode: 'A',
-                });
-                showToast(
-                  'Timeout Hold Simulated',
-                  `${tx.reference} held in PENDING — click row to run verifyPayment()`,
-                  'warning'
-                );
-              }}
-            >
-              Simulate Timeout Hold
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              icon={<Plus className="w-3.5 h-3.5" />}
-              onClick={() => {
-                const tx = addSimulatedTransaction();
-                showToast('Payment Created', `${tx.reference} processed via ${tx.provider}`, 'success');
-              }}
-            >
-              New Payment Intent
-            </Button>
-          </div>
-        }
       />
 
       {/* Lifecycle State Summary Cards */}

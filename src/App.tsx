@@ -28,8 +28,8 @@ export default function App() {
             <CommandPalette />
             <Routes>
               <Route path="/" element={<AppShell />}>
-                {/* Launch directly into the flagship Payment Routing view while keeping Home at /home */}
-                <Route index element={<Navigate to="/routing" replace />} />
+                {/* Launch directly into the clean minimalist Dashboard */}
+                <Route index element={<Navigate to="/home" replace />} />
                 <Route path="routing" element={<RoutingPage />} />
                 <Route path="home" element={<OverviewPage />} />
                 <Route path="payments" element={<TransactionsPage />} />
@@ -44,7 +44,7 @@ export default function App() {
                 <Route path="checkout" element={<CheckoutPage />} />
                 <Route path="integrations" element={<IntegrationsPage />} />
                 <Route path="settings" element={<SettingsPage />} />
-                <Route path="*" element={<Navigate to="/routing" replace />} />
+                <Route path="*" element={<Navigate to="/home" replace />} />
               </Route>
             </Routes>
           </BrowserRouter>

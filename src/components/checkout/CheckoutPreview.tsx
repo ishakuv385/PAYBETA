@@ -6,15 +6,14 @@ import {
   ShieldCheck,
   Smartphone,
   Monitor,
-  CheckCircle2,
-  AlertCircle,
   Copy,
+  Check,
   Clock,
   ArrowRight,
   Store,
+  Link2,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { Modal } from '../ui/Modal';
 import { PspBadge } from '../ui/PspBadge';
 import { formatNaira } from '../../lib/currency';
 import { copyToClipboard } from '../../lib/clipboard';
@@ -23,97 +22,87 @@ import { useOrchestrator } from '../../context/OrchestratorContext';
 
 export const CheckoutPreview: React.FC = () => {
   const { showToast } = useToast();
-  const { addSimulatedTransaction, isFailoverActive } = useOrchestrator();
+  const { isFailoverActive } = useOrchestrator();
 
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>('desktop');
   const [selectedMethod, setSelectedMethod] = useState<'card' | 'bank_transfer' | 'ussd'>('card');
-  const [showDemoModal, setShowDemoModal] = useState(false);
-  const [simulationResult, setSimulationResult] = useState<'success' | 'timeout' | 'failed' | null>(null);
-  const [lastRef, setLastRef] = useState<string>('');
+  const [orderAmount, setOrderAmount] = useState<number>(50000);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const [cardNumber, setCardNumber] = useState('5399 8300 8821 4192');
   const [cardExpiry, setCardExpiry] = useState('09/28');
   const [cardCvv, setCardCvv] = useState('321');
   const [selectedBank, setSelectedBank] = useState('GTBank (*737#)');
 
-  const orderAmount = 50000;
+  const paymentLink = `https://checkout.enipay.com/pay/acme-store?amount=${orderAmount * 100}&currency=NGN`;
 
-  const handleSimulateOutcome = (outcome: 'success' | 'timeout' | 'failed') => {
-    const pspCode = isFailoverActive
-      ? 'B'
-      : selectedMethod === 'card'
-      ? 'A'
-      : selectedMethod === 'bank_transfer'
-      ? 'B'
-      : 'D';
-
-    const tx = addSimulatedTransaction({
-      amount: orderAmount,
-      paymentMethod: selectedMethod,
-      pspCode,
-      provider: `PSP ${pspCode}`,
-      status: outcome === 'success' ? 'successful' : outcome === 'timeout' ? 'pending' : 'failed',
-      routingOutcome:
-        outcome === 'success'
-          ? 'CONFIRMED_SUCCESS'
-          : outcome === 'timeout'
-          ? 'UNKNOWN_TIMEOUT'
-          : 'CONFIRMED_FAILURE',
-    });
-
-    setLastRef(tx.reference);
-    setSimulationResult(outcome);
-
-    if (outcome === 'success') {
-      showToast(
-        'Payment Succeeded & Ledger Balanced',
-        `${tx.reference} verified via PSP ${pspCode} · Posted to Settlements`,
-        'success'
-      );
-    } else if (outcome === 'timeout') {
-      showToast(
-        'Held in PENDING (No Double Charge)',
-        `${tx.reference} awaiting server-side verifyPayment() check`,
-        'warning'
-      );
-    } else {
-      showToast('Confirmed Decline', `${tx.reference} declined by issuing bank`, 'warning');
+  const handleCopyLink = async () => {
+    const ok = await copyToClipboard(paymentLink);
+    if (ok) {
+      setCopiedLink(true);
+      showToast('Payment link copied', 'Share this hosted checkout URL with your customer.', 'success');
+      setTimeout(() => setCopiedLink(false), 2000);
     }
   };
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#E6ECEF]">
-        <div className="flex items-center gap-2.5 text-xs">
-          <PspBadge code={isFailoverActive ? 'B' : 'A'} size="xs" />
-          <span className="font-semibold text-[#111927]">
-            Active Primary Route: {isFailoverActive ? 'PSP B (Safe Failover Active)' : 'PSP A (Card) / PSP B (NIP)'}
-          </span>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#E6ECEF]">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex items-center gap-2">
+            <PspBadge code={isFailoverActive ? 'B' : 'A'} size="xs" />
+            <span className="font-semibold text-[#111927]">
+              Active Primary Route: {isFailoverActive ? 'PSP B (Failover Active)' : 'PSP A (Card) / PSP B (NIP)'}
+            </span>
+          </div>
+          <span className="hidden sm:inline text-[#CBD5E1]">|</span>
+          <label className="inline-flex items-center gap-2 text-[#52606D]">
+            <span className="font-medium">Amount (₦):</span>
+            <input
+              type="number"
+              min={100}
+              step={500}
+              value={orderAmount}
+              onChange={(e) => setOrderAmount(Math.max(100, Number(e.target.value) || 0))}
+              className="w-28 px-2.5 py-1 font-mono font-semibold text-[#111927] bg-[#F8FAFB] border border-[#E2E8EC] rounded-lg focus:border-[#0E535B] focus:outline-hidden"
+            />
+          </label>
         </div>
 
-        <div className="inline-flex items-center p-1 bg-[#F2F6F8] border border-[#E2E8EC] rounded-xl text-xs">
-          <button
-            onClick={() => setDeviceMode('desktop')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-              deviceMode === 'desktop'
-                ? 'bg-white text-[#0E535B] shadow-2xs font-semibold'
-                : 'text-[#64748B] hover:text-[#111927]'
-            }`}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleCopyLink}
+            icon={copiedLink ? <Check className="w-3.5 h-3.5 text-[#109E6C]" /> : <Link2 className="w-3.5 h-3.5" />}
           >
-            <Monitor className="w-3.5 h-3.5" />
-            <span>Desktop</span>
-          </button>
-          <button
-            onClick={() => setDeviceMode('mobile')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-              deviceMode === 'mobile'
-                ? 'bg-white text-[#0E535B] shadow-2xs font-semibold'
-                : 'text-[#64748B] hover:text-[#111927]'
-            }`}
-          >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Mobile</span>
-          </button>
+            {copiedLink ? 'Link Copied' : 'Copy Payment Link'}
+          </Button>
+
+          <div className="inline-flex items-center p-1 bg-[#F2F6F8] border border-[#E2E8EC] rounded-xl text-xs">
+            <button
+              onClick={() => setDeviceMode('desktop')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                deviceMode === 'desktop'
+                  ? 'bg-white text-[#0E535B] shadow-2xs font-semibold'
+                  : 'text-[#64748B] hover:text-[#111927]'
+              }`}
+            >
+              <Monitor className="w-3.5 h-3.5" />
+              <span>Desktop</span>
+            </button>
+            <button
+              onClick={() => setDeviceMode('mobile')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                deviceMode === 'mobile'
+                  ? 'bg-white text-[#0E535B] shadow-2xs font-semibold'
+                  : 'text-[#64748B] hover:text-[#111927]'
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Mobile</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -177,7 +166,7 @@ export const CheckoutPreview: React.FC = () => {
                 <div className="space-y-3 p-4 rounded-xl bg-[#FAFCFD] border border-[#EEF3F5]">
                   <div>
                     <label className="block text-[11px] font-medium text-[#64748B] mb-1">
-                      Simulated Card Number
+                      Card Number
                     </label>
                     <input
                       type="text"
@@ -262,10 +251,13 @@ export const CheckoutPreview: React.FC = () => {
                 variant="primary"
                 size="lg"
                 className="w-full"
-                onClick={() => {
-                  setSimulationResult(null);
-                  setShowDemoModal(true);
-                }}
+                onClick={() =>
+                  showToast(
+                    'Hosted Checkout Preview',
+                    'Copy and share the payment link above to collect live customer payments.',
+                    'info'
+                  )
+                }
               >
                 <span>Pay {formatNaira(orderAmount)}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
@@ -273,66 +265,12 @@ export const CheckoutPreview: React.FC = () => {
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#64748B]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#0E535B]" />
-                <span>Orchestrated by PayBeta · PCI-DSS Tokenized Adapter</span>
+                <span>Orchestrated by Enipay · PCI-DSS Tokenized Adapter</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <Modal
-        isOpen={showDemoModal}
-        onClose={() => setShowDemoModal(false)}
-        title="Simulate Orchestration Lifecycle Outcome"
-        description="Choose how the upstream PSP responds to see how PayBeta handles it across Payments, Errors, and Ledger"
-      >
-        <div className="space-y-4 text-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => handleSimulateOutcome('success')}
-            >
-              1. Confirmed Success
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => handleSimulateOutcome('timeout')}
-            >
-              2. Network Timeout
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => handleSimulateOutcome('failed')}
-            >
-              3. Issuer Decline
-            </Button>
-          </div>
-
-          {simulationResult && (
-            <div className="p-3.5 rounded-xl bg-[#F4F9FA] border border-[#D5E6EA] space-y-1">
-              <div className="flex items-center gap-1.5 font-bold text-[#0E535B]">
-                {simulationResult === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#109E6C]" />
-                ) : (
-                  <AlertCircle className="w-4 h-4 text-amber-600" />
-                )}
-                <span>Dispatched Reference: {lastRef}</span>
-              </div>
-              <p className="text-[#334155] leading-relaxed">
-                {simulationResult === 'success' &&
-                  'Authorized, captured, verified via webhook, and posted as balanced kobo entries in Settlements.'}
-                {simulationResult === 'timeout' &&
-                  'Held in PENDING (Unknown Outcome). Retry to secondary PSP was blocked to prevent double-charging. Visit Errors to run verifyPayment().'}
-                {simulationResult === 'failed' &&
-                  'Recorded as FAILED (Confirmed Decline) with zero ledger movement.'}
-              </p>
-            </div>
-          )}
-        </div>
-      </Modal>
     </div>
   );
 };

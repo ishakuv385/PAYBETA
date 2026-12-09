@@ -21,7 +21,6 @@ export const ErrorsPage: React.FC = () => {
     transactions,
     webhookEvents,
     verifyPendingTransaction,
-    addSimulatedTransaction,
   } = useOrchestrator();
   const { showToast } = useToast();
 
@@ -35,28 +34,6 @@ export const ErrorsPage: React.FC = () => {
       <PageHeader
         title="Errors, Timeout Holds & Webhooks"
         subtitle="Safe recovery for unknown outcomes, duplicate webhook deduplication, and idempotent verification"
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Clock className="w-3.5 h-3.5" />}
-            onClick={() => {
-              const tx = addSimulatedTransaction({
-                amount: 100000,
-                routingOutcome: 'UNKNOWN_TIMEOUT',
-                provider: 'PSP A',
-                pspCode: 'A',
-              });
-              showToast(
-                'Simulated Network Timeout',
-                `${tx.reference} placed in PENDING safety hold — blind retry prevented.`,
-                'warning'
-              );
-            }}
-          >
-            Trigger Timeout Scenario
-          </Button>
-        }
       />
 
       {/* 1. Unknown Outcome / Stuck Pending Verification Queue (Scenario 1 of Spec) */}

@@ -175,7 +175,7 @@ export const SettlementsPage: React.FC = () => {
       <Card padding="md">
         <CardHeader
           title="Provider Clearing & Reconciliation Matrix"
-          subtitle="Automated daily matching between PayBeta internal journals and PSP settlement batches"
+          subtitle="Automated daily matching between Enipay internal journals and PSP settlement batches"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           {providers.map((p) => (

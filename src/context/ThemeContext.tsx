@@ -15,7 +15,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     root.classList.remove('dark');
     root.style.colorScheme = 'light';
-    localStorage.setItem('paybeta_theme', 'light');
+    localStorage.setItem('enipay_theme', 'light');
   }, []);
 
   return (

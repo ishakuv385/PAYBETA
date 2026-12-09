@@ -6,28 +6,33 @@
     --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* Crisp Light Orchestration Palette (Reference UI) */
-    --bg-app: #F6F8F9;
+    /* Clean Minimalist Enipay Studio Palette */
+    --bg-app: #F5F6F3;
     --bg-card: #FFFFFF;
-    --bg-card-subtle: #F9FBFC;
-    --bg-card-hover: #F1F5F7;
-    --rail-petrol: #0E535B;
-    --rail-petrol-dark: #093E45;
-    --nav-active-bg: #E7F2F4;
-    --nav-active-text: #0E535B;
-    --border-color: #E6ECEF;
-    --border-subtle: #EEF3F5;
-    --text-primary: #111927;
-    --text-secondary: #52606D;
-    --text-muted: #8292A0;
-    --accent-teal: #0E535B;
-    --accent-emerald: #109E6C;
-    --accent-emerald-soft: #E9F7F1;
+    --bg-card-subtle: #F8F9F7;
+    --bg-card-hover: #F1F3EF;
+    --rail-obsidian: #0E1114;
+    --rail-active: #1D2227;
+    --nav-active-bg: #E8FBF0;
+    --nav-active-text: #0B1528;
+    --border-color: #EAEDE8;
+    --border-subtle: #F1F3EF;
+    --text-primary: #0F1419;
+    --text-secondary: #5B6470;
+    --text-muted: #8C95A2;
+    --accent-enipay: #1EE67B;
+    --accent-enipay-deep: #0E535B;
+    --accent-emerald: #10B981;
+    --accent-emerald-soft: #E8FBF0;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-app);
+    background-image:
+      linear-gradient(to right, rgba(15, 20, 25, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 20, 25, 0.032) 1px, transparent 1px);
+    background-size: 32px 32px;
     color: var(--text-primary);
     overflow-x: hidden;
   }

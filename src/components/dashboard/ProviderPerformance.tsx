@@ -17,7 +17,7 @@ export const ProviderPerformance: React.FC<ProviderPerformanceProps> = ({ provid
       <div className="p-5 border-b border-[#EEF3F5]">
         <CardHeader
           title="PSP Performance"
-          subtitle="Health, volume, and routing performance across simulated PSP switches"
+          subtitle="Health, volume, and routing performance across connected PSP switches"
           className="mb-0"
           action={
             <Link

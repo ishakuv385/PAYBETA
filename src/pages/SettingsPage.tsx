@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Save, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Save } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -85,7 +85,7 @@ export const SettingsPage: React.FC = () => {
       <Card padding="md">
         <CardHeader
           title="Financial Reliability Guardrails"
-          subtitle="Core PayBeta operating rules protecting customers and merchant balances"
+          subtitle="Core Enipay operating rules protecting customers and merchant balances"
         />
         <div className="space-y-3 text-xs">
           <div className="flex items-center justify-between py-2.5 border-b border-[#EEF3F5]">
@@ -113,32 +113,6 @@ export const SettingsPage: React.FC = () => {
               className="w-4 h-4 accent-[#0E535B] cursor-pointer"
             />
           </div>
-        </div>
-      </Card>
-
-      <Card padding="md" className="bg-[#F4F9FA] border-[#D5E6EA]">
-        <div className="flex items-start justify-between gap-4 text-xs">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#0E535B] shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-[#111927]">Simulated Orchestration Sandbox</h4>
-              <p className="text-[#52606D] mt-1 leading-relaxed">
-                All PSP adapters, balances, FX conversions, and double-entry ledger journals in this workspace are simulated for architectural demonstration.
-              </p>
-            </div>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<RotateCcw className="w-3.5 h-3.5" />}
-            onClick={() => {
-              setWorkspaceName('Acme Store Nigeria');
-              setBusinessEmail('treasury@acmestore.ng');
-              showToast('Reset complete', 'Restored default sandbox settings.', 'info');
-            }}
-          >
-            Reset
-          </Button>
         </div>
       </Card>
     </div>

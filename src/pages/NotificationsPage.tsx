@@ -17,7 +17,7 @@ export const NotificationsPage: React.FC = () => {
   const [alerts, setAlerts] = useState([
     {
       id: 'n1',
-      title: 'Timeout Safety Hold: PB-2026-00102 held in PENDING',
+      title: 'Timeout Safety Hold: EP-2026-00102 held in PENDING',
       body: 'PSP A timed out after charge dispatch for ₦100,000. Orchestrator blocked blind retry to PSP B and queued verifyPayment() polling.',
       time: '12 mins ago',
       category: 'Safety Watchdog',
@@ -26,7 +26,7 @@ export const NotificationsPage: React.FC = () => {
     },
     {
       id: 'n2',
-      title: 'Duplicate Webhook Safely Deduplicated (PB-PAYMENT-00106)',
+      title: 'Duplicate Webhook Safely Deduplicated (EP-PAYMENT-00106)',
       body: 'PSP B delivered transfer.completed twice for ₦1,850,000. Second delivery acknowledged with cached 200 OK; zero duplicate ledger postings.',
       time: '2 hours ago',
       category: 'Idempotency',

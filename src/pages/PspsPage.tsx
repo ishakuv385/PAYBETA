@@ -2,8 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Zap,
-  ShieldAlert,
-  RefreshCw,
   Code2,
   CheckCircle2,
   Percent,
@@ -14,17 +12,10 @@ import { Button } from '../components/ui/Button';
 import { PspBadge } from '../components/ui/PspBadge';
 import { StatusBadge } from '../components/ui/Badge';
 import { useOrchestrator } from '../context/OrchestratorContext';
-import { useToast } from '../components/ui/Toast';
 import { formatCompactNaira, formatNumber } from '../lib/currency';
 
 export const PspsPage: React.FC = () => {
-  const {
-    providers,
-    isFailoverActive,
-    triggerFailoverSimulation,
-    resetFailover,
-  } = useOrchestrator();
-  const { showToast } = useToast();
+  const { providers } = useOrchestrator();
 
   return (
     <div className="space-y-5">
@@ -32,29 +23,11 @@ export const PspsPage: React.FC = () => {
         title="Payment Service Providers (PSPs)"
         subtitle="Standardized provider adapters translating external APIs, webhooks, and error codes into one interface"
         actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant={isFailoverActive ? 'secondary' : 'outline'}
-              size="sm"
-              icon={isFailoverActive ? <RefreshCw className="w-3.5 h-3.5" /> : <ShieldAlert className="w-3.5 h-3.5" />}
-              onClick={() => {
-                if (isFailoverActive) {
-                  resetFailover();
-                  showToast('PSP A Restored', 'All 4 provider adapters operating normally.', 'info');
-                } else {
-                  triggerFailoverSimulation();
-                  showToast('PSP A Degraded', 'Simulated latency spike on PSP A; traffic shifting to PSP B.', 'warning');
-                }
-              }}
-            >
-              {isFailoverActive ? 'Restore PSP A' : 'Simulate PSP A Degradation'}
+          <Link to="/integrations">
+            <Button variant="primary" size="sm" icon={<Code2 className="w-3.5 h-3.5" />}>
+              Adapter SDK Spec
             </Button>
-            <Link to="/integrations">
-              <Button variant="primary" size="sm" icon={<Code2 className="w-3.5 h-3.5" />}>
-                Adapter SDK Spec
-              </Button>
-            </Link>
-          </div>
+          </Link>
         }
       />
 
@@ -157,7 +130,7 @@ export const PspsPage: React.FC = () => {
       <Card padding="md" className="bg-[#F4F9FA] border-[#D5E6EA]">
         <CardHeader
           title="Why Cheapest ≠ Best Route"
-          subtitle="PayBeta's routing engine evaluates approval probability alongside processing cost"
+          subtitle="Enipay's routing engine evaluates approval probability alongside processing cost"
           className="mb-1"
         />
         <p className="text-xs text-[#334155] leading-relaxed">

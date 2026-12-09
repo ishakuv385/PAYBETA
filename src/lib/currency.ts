@@ -1,5 +1,5 @@
 /**
- * Multi-currency & Minor-unit (Kobo/Cents/Pence) formatting utilities for PayBeta
+ * Multi-currency & Minor-unit (Kobo/Cents/Pence) formatting utilities for Enipay
  */
 
 export type SupportedCurrency = 'NGN' | 'USD' | 'GBP';

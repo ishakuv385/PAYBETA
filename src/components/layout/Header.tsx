@@ -1,6 +1,6 @@
 import React from 'react';
 import { Menu, Search } from 'lucide-react';
-import { PayBetaLogo } from './Sidebar';
+import { EnipayLogo } from './Sidebar';
 import { useOrchestrator } from '../../context/OrchestratorContext';
 
 interface HeaderProps {
@@ -23,12 +23,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         >
           <Menu className="w-5 h-5" />
         </button>
-        <PayBetaLogo />
+        <EnipayLogo />
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#E7F2F4] text-[#0E535B] border border-[#CBE2E6]">
-          Sandbox
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ECFDF5] text-[#067647] border border-[#ABEFC6]">
+          Live
         </span>
         <button
           type="button"

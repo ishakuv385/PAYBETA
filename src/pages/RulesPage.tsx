@@ -55,7 +55,7 @@ export const RulesPage: React.FC = () => {
     <div className="space-y-5">
       <PageHeader
         title="Routing Rules & Safety Policy"
-        subtitle="Declarative PSP selection rules governed by PayBeta's non-double-charge safety constraints"
+        subtitle="Declarative PSP selection rules governed by Enipay's non-double-charge safety constraints"
         actions={
           <Button
             variant="primary"
@@ -68,7 +68,7 @@ export const RulesPage: React.FC = () => {
         }
       />
 
-      {/* PayBeta Routing Safety Rules (Section 3B of Spec) */}
+      {/* Enipay Routing Safety Rules (Section 3B of Spec) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <Card padding="sm" className="border-l-4 border-l-[#109E6C]">
           <div className="flex items-center gap-2 font-bold text-[#111927] mb-1">
@@ -184,7 +184,7 @@ export const RulesPage: React.FC = () => {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         title="Create Orchestration Rule"
-        description="Add a prioritized routing policy to the PayBeta decision engine"
+        description="Add a prioritized routing policy to the Enipay decision engine"
       >
         <form onSubmit={handleCreateRule} className="space-y-4 text-xs">
           <div>

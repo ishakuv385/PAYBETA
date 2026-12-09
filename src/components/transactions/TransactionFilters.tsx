@@ -43,7 +43,7 @@ export const TransactionFilters: React.FC<TransactionFiltersProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search by reference (PB-2026-...), idempotency key, or customer..."
+            placeholder="Search by reference (EP-2026-...), idempotency key, or customer..."
             className="w-full pl-9 pr-8 py-2 text-xs bg-[#F6F8F9] border border-[#E2E8EC] rounded-xl text-[#111927] placeholder:text-[#8292A0] focus:bg-white focus:border-[#0E535B] focus:outline-hidden transition-colors"
           />
           {searchQuery && (

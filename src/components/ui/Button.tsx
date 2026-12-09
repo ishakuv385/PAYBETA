@@ -20,25 +20,25 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseClasses =
-    'relative inline-flex items-center justify-center font-medium rounded-xl transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E535B] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.99] select-none';
+    'relative inline-flex items-center justify-center font-medium rounded-full transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.985] select-none';
 
   const sizeClasses = {
-    sm: 'text-xs px-3 py-1.5 gap-1.5 min-h-[32px]',
-    md: 'text-xs sm:text-[13px] px-3.5 py-2 gap-2 min-h-[36px]',
-    lg: 'text-sm font-semibold px-5 py-2.5 gap-2 min-h-[42px]',
+    sm: 'text-xs px-3.5 py-1.5 gap-1.5 min-h-[32px]',
+    md: 'text-xs sm:text-[13px] px-4 py-2 gap-2 min-h-[38px]',
+    lg: 'text-sm font-semibold px-5 py-2.5 gap-2 min-h-[44px]',
   };
 
   const variantClasses = {
     primary:
-      'bg-[#0E535B] text-white hover:bg-[#0B4249] shadow-2xs',
+      'bg-[#111315] text-white hover:bg-[#23272B] shadow-xs',
     secondary:
-      'bg-[#E7F2F4] text-[#0E535B] hover:bg-[#D8EAEF] border border-[#CBE2E6]',
+      'bg-[#E8FBF0] text-[#0B1528] hover:bg-[#D4F7E2] border border-[#BDEFD1]',
     outline:
-      'bg-white text-[#1E293B] border border-[#DCE4E8] hover:bg-[#F8FAFB] hover:border-[#C5D2D8] shadow-2xs',
+      'bg-white text-[#111315] border border-[#E2E6E1] hover:bg-[#F7F8F6] hover:border-[#CFD5CE]',
     ghost:
-      'bg-transparent text-[#52606D] hover:text-[#111927] hover:bg-[#F1F5F7]',
+      'bg-transparent text-[#5B6470] hover:text-[#111315] hover:bg-[#F1F3EF]',
     danger:
-      'bg-[#D92D20] text-white hover:bg-[#B42318] shadow-2xs',
+      'bg-[#D92D20] text-white hover:bg-[#B42318] shadow-xs',
   };
 
   return (

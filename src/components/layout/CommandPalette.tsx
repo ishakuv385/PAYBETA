@@ -12,26 +12,16 @@ import {
   AlertTriangle,
   Code2,
   Smartphone,
-  ShieldAlert,
   ArrowRight,
-  Plus,
-  RefreshCw,
-  Clock,
   X,
 } from 'lucide-react';
 import { useOrchestrator } from '../../context/OrchestratorContext';
-import { useToast } from '../ui/Toast';
 
 export const CommandPalette: React.FC = () => {
   const {
     commandPaletteOpen,
     setCommandPaletteOpen,
-    isFailoverActive,
-    triggerFailoverSimulation,
-    resetFailover,
-    addSimulatedTransaction,
   } = useOrchestrator();
-  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [query, setQuery] = useState('');
@@ -126,7 +116,7 @@ export const CommandPalette: React.FC = () => {
     {
       id: 'nav-checkout',
       category: 'Navigation',
-      label: 'Open Interactive Checkout Simulator',
+      label: 'Open Hosted Checkout Preview',
       icon: Smartphone,
       run: () => closeAndGo('/checkout'),
     },
@@ -136,67 +126,6 @@ export const CommandPalette: React.FC = () => {
       label: 'Open API & PaymentProvider Interface Docs',
       icon: Code2,
       run: () => closeAndGo('/integrations'),
-    },
-    {
-      id: 'sim-new-tx',
-      category: 'Live Simulation',
-      label: 'Simulate Successful NGN Payment + Ledger Entry',
-      icon: Plus,
-      badge: 'Live Event',
-      run: () => {
-        const tx = addSimulatedTransaction();
-        showToast(
-          'Payment Orchestrated',
-          `${tx.reference} routed via ${tx.provider} · Ledger balanced in kobo`,
-          'success'
-        );
-        setCommandPaletteOpen(false);
-      },
-    },
-    {
-      id: 'sim-timeout-hold',
-      category: 'Live Simulation',
-      label: 'Simulate Provider Timeout (Safe PENDING Hold — No Blind Retry)',
-      icon: Clock,
-      badge: 'Safety Rule',
-      run: () => {
-        const tx = addSimulatedTransaction({
-          amount: 100000,
-          routingOutcome: 'UNKNOWN_TIMEOUT',
-          provider: 'PSP A',
-          pspCode: 'A',
-        });
-        showToast(
-          'Safety Hold Triggered',
-          `${tx.reference} held in PENDING for verification — blocked duplicate retry to PSP B`,
-          'warning'
-        );
-        setCommandPaletteOpen(false);
-        navigate('/errors');
-      },
-    },
-    {
-      id: 'sim-failover',
-      category: 'Live Simulation',
-      label: isFailoverActive
-        ? 'Restore PSP A Health to Normal'
-        : 'Simulate PSP A Outage & Safe Failover to PSP B',
-      icon: isFailoverActive ? RefreshCw : ShieldAlert,
-      badge: isFailoverActive ? 'Restore' : 'Failover',
-      run: () => {
-        if (isFailoverActive) {
-          resetFailover();
-          showToast('PSP A Restored', 'Primary card rail returned to 96.31% health.', 'info');
-        } else {
-          triggerFailoverSimulation();
-          showToast(
-            'Safe Failover Active',
-            'Confirmed failures on PSP A automatically rerouting to PSP B.',
-            'warning'
-          );
-        }
-        setCommandPaletteOpen(false);
-      },
     },
   ];
 
@@ -238,7 +167,7 @@ export const CommandPalette: React.FC = () => {
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Jump to view or trigger simulation (e.g. routing, ledger, timeout, failover)..."
+            placeholder="Jump to view (e.g. routing, payments, ledger, psps, rules)..."
             className="w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-hidden placeholder:text-[#8292A0] text-[#111927]"
           />
           <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-mono text-[#64748B] bg-[#EEF3F5] rounded">
@@ -291,11 +220,6 @@ export const CommandPalette: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    {item.badge && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-white text-[#0E535B] border border-[#CBE2E6]">
-                        {item.badge}
-                      </span>
-                    )}
                     <ArrowRight
                       className={`w-3.5 h-3.5 ${
                         isSelected ? 'text-[#0E535B]' : 'text-slate-300'

@@ -3,8 +3,8 @@ import { Transaction } from '../types';
 export const mockTransactions: Transaction[] = [
   {
     id: 'txn_001',
-    reference: 'PB-2026-00101',
-    idempotencyKey: 'PB-PAYMENT-00101',
+    reference: 'EP-2026-00101',
+    idempotencyKey: 'EP-PAYMENT-00101',
     amount: 100000,
     amountMinor: 10000000, // ₦100,000.00 in kobo
     feeMinor: 100000, // ₦1,000.00 fee
@@ -33,7 +33,7 @@ export const mockTransactions: Transaction[] = [
       {
         title: 'Payment Session Created (CREATED)',
         timestamp: '2026-05-18T14:22:14Z',
-        description: 'Reference PB-2026-00101 generated with idempotency key PB-PAYMENT-00101. No money moved yet.',
+        description: 'Reference EP-2026-00101 generated with idempotency key EP-PAYMENT-00101. No money moved yet.',
         stage: 'INITIATION',
       },
       {
@@ -58,8 +58,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_002',
-    reference: 'PB-2026-00102',
-    idempotencyKey: 'PB-PAYMENT-00102',
+    reference: 'EP-2026-00102',
+    idempotencyKey: 'EP-PAYMENT-00102',
     amount: 100000,
     amountMinor: 10000000,
     feeMinor: 150000,
@@ -89,7 +89,7 @@ export const mockTransactions: Transaction[] = [
       {
         title: 'Payment Session Created (CREATED)',
         timestamp: '2026-05-18T14:10:27Z',
-        description: 'Initialized ₦100,000.00 card intent with idempotency key PB-PAYMENT-00102.',
+        description: 'Initialized ₦100,000.00 card intent with idempotency key EP-PAYMENT-00102.',
         stage: 'INITIATION',
       },
       {
@@ -101,15 +101,15 @@ export const mockTransactions: Transaction[] = [
       {
         title: 'Safety Hold: Unknown Outcome (NO Blind Failover)',
         timestamp: '2026-05-18T14:10:30Z',
-        description: 'Network timeout awaiting confirmation. PayBeta blocked retry to PSP B to avoid charging customer twice. Polling verifyPayment("PB-2026-00102").',
+        description: 'Network timeout awaiting confirmation. Enipay blocked retry to PSP B to avoid charging customer twice. Polling verifyPayment("EP-2026-00102").',
         stage: 'SAFETY_HOLD',
       },
     ],
   },
   {
     id: 'txn_003',
-    reference: 'PB-2026-00103',
-    idempotencyKey: 'PB-PAYMENT-00103',
+    reference: 'EP-2026-00103',
+    idempotencyKey: 'EP-PAYMENT-00103',
     amount: 50000,
     amountMinor: 5000000,
     feeMinor: 75000,
@@ -145,8 +145,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_004',
-    reference: 'PB-2026-00104',
-    idempotencyKey: 'PB-PAYMENT-00104',
+    reference: 'EP-2026-00104',
+    idempotencyKey: 'EP-PAYMENT-00104',
     amount: 100,
     amountMinor: 10000, // £100.00 in pence
     feeMinor: 180, // £1.80
@@ -195,8 +195,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_005',
-    reference: 'PB-2026-00105',
-    idempotencyKey: 'PB-PAYMENT-00105',
+    reference: 'EP-2026-00105',
+    idempotencyKey: 'EP-PAYMENT-00105',
     amount: 245000,
     amountMinor: 24500000,
     feeMinor: 245000,
@@ -244,8 +244,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_006',
-    reference: 'PB-2026-00106',
-    idempotencyKey: 'PB-PAYMENT-00106',
+    reference: 'EP-2026-00106',
+    idempotencyKey: 'EP-PAYMENT-00106',
     amount: 1850000,
     amountMinor: 185000000,
     feeMinor: 1850000,
@@ -287,8 +287,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_007',
-    reference: 'PB-2026-00107',
-    idempotencyKey: 'PB-PAYMENT-00107',
+    reference: 'EP-2026-00107',
+    idempotencyKey: 'EP-PAYMENT-00107',
     amount: 18500,
     amountMinor: 1850000,
     feeMinor: 0,
@@ -325,8 +325,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_008',
-    reference: 'PB-2026-00108',
-    idempotencyKey: 'PB-PAYMENT-00108',
+    reference: 'EP-2026-00108',
+    idempotencyKey: 'EP-PAYMENT-00108',
     amount: 42000,
     amountMinor: 4200000,
     feeMinor: 63000,
@@ -368,8 +368,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_009',
-    reference: 'PB-2026-00109',
-    idempotencyKey: 'PB-PAYMENT-00109',
+    reference: 'EP-2026-00109',
+    idempotencyKey: 'EP-PAYMENT-00109',
     amount: 12500,
     amountMinor: 1250000,
     feeMinor: 15000,
@@ -405,8 +405,8 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_010',
-    reference: 'PB-2026-00110',
-    idempotencyKey: 'PB-PAYMENT-00110',
+    reference: 'EP-2026-00110',
+    idempotencyKey: 'EP-PAYMENT-00110',
     amount: 450,
     amountMinor: 45000, // $450.00 in cents
     feeMinor: 810,

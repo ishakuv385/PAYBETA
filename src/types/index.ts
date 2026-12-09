@@ -3,7 +3,7 @@ export type PspCode = 'A' | 'B' | 'C' | 'D';
 export type PaymentProvider = 'PSP A' | 'PSP B' | 'PSP C' | 'PSP D';
 
 /**
- * Full PayBeta Transaction Lifecycle State Machine (Section 7 of Spec)
+ * Full Enipay Transaction Lifecycle State Machine (Section 7 of Spec)
  */
 export type LifecycleState =
   | 'CREATED'
@@ -131,7 +131,7 @@ export interface RoutingInsight {
 }
 
 export interface LedgerPostingLine {
-  account: 'Provider clearing receivable' | 'Merchant payable' | 'PayBeta fee revenue' | 'Merchant payout reserve' | 'Settlement bank';
+  account: 'Provider clearing receivable' | 'Merchant payable' | 'Enipay fee revenue' | 'Merchant payout reserve' | 'Settlement bank';
   debitMinor: number;
   creditMinor: number;
 }
